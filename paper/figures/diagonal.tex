@@ -1,0 +1,44 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.54cm,>=stealth,font=\small,
+  known/.style={rectangle,draw=blue!60!black,fill=blue!15,minimum size=7.5pt,inner sep=0pt},
+  old/.style={rectangle,draw=green!45!black,fill=green!19,minimum size=7.5pt,inner sep=0pt},
+  new/.style={rectangle,draw=black,fill=orange!78,minimum size=8.5pt,inner sep=0pt},
+  unused/.style={rectangle,draw=gray!50,fill=gray!9,minimum size=7.5pt,inner sep=0pt}]
+  \foreach \x in {0,...,7}{\foreach \y in {0,...,7}{
+    \fill[gray!40] (\x,\y) circle (1pt);}}
+  \draw[->] (-0.55,-0.42)--(7.9,-0.42) node[right,font=\scriptsize] {$m$ (points)};
+  \draw[->] (-0.55,-0.42)--(-0.55,8.05) node[above,font=\scriptsize] {$k$ (power)};
+  \foreach \x in {0,...,7} {
+    \pgfmathtruncatemacro{\m}{13+\x}
+    \node[below,font=\scriptsize] at (\x,-0.46) {$\m$};}
+  \foreach \k in {0,...,7} \node[left,font=\scriptsize] at (-0.59,\k) {$\k$};
+  \draw[blue!55!black,semithick] (-0.35,7.35)--(7.25,-0.25);
+  \draw[gray!70,dashed] (-0.35,6.35)--(6.25,-0.25);
+  \foreach \x/\y in {0/7,1/6,2/5} \node[known] at (\x,\y) {};
+  \node[old] at (3,4) {};
+  \node[old] at (3,3) {};
+  \node[new] at (4,3) {};
+  \draw[->,orange!70!black,thick] (3.27,3)--(3.78,3);
+  \foreach \x/\y in {5/2,6/1,7/0} \node[unused] at (\x,\y) {};
+  \begin{scope}[shift={(9,6.1)},font=\scriptsize]
+    \node[known] at (0,0) {};
+    \node[anchor=west] at (0.28,0) {from histograms of ideal counts};
+    \node[old] at (0,-1.05) {};
+    \node[anchor=west] at (0.28,-1.05) {from the $19$-point harvest};
+    \node[new] at (0,-2.10) {};
+    \node[anchor=west] at (0.28,-2.10) {$G(17,3)$, computed here};
+    \node[unused] at (0,-3.15) {};
+    \node[anchor=west] at (0.28,-3.15) {absent from the sum};
+  \end{scope}
+\end{tikzpicture}
+\caption{The right-hand end of the moment diagonal for $20$ points. A square
+at $(m,k)$ stands for $G(m,k)$. Each poset on $m$ labeled points contributes
+the number of its ideals raised to the $k$th power. The solid diagonal has $m+k=20$.
+Its blue squares continue to the upper left, ending at $G(0,20)$.
+Both green squares were computed in the $19$-point harvest. The upper one,
+$G(16,4)$, lies on the new diagonal. The lower one, $G(16,3)$, was the last
+required term of the preceding diagonal (dashed). The square immediately
+to its right is $G(17,3)$, the one missing entry for $20$ points.}
+\label{fig:diagonal}
+\end{figure}

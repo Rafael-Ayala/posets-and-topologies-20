@@ -1,0 +1,307 @@
+Validation of the final P(20) census
+
+Final snapshot
+--------------
+fb1b01f26024982eabb1d3793dce839906f4be169666394b2f8ac5f0114f8bb9  COMPLETE
+643e32da444b117a4bbd7f1c215a08a0ddf50f4c682df9b676bc8e0c19bdc4f4  shards.csv.gz
+c92d655d5fa5616830957420c17d6bfe3ad90e3a4b57c89c51f165190611fac6  snapshot.json
+26cfb1cda5d5da057a51d796efa77b086ca6a8fb8b86f648fb50ef6d4850cead  verification.txt
+
+Independent recovery and comparison with the completion receipt
+---------------------------------------------------------------
+m=0 checked all 1 shards, 1 classes
+m=1 checked all 1 shards, 1 classes
+m=2 checked all 1 shards, 2 classes
+m=3 checked all 1 shards, 5 classes
+m=4 checked all 1 shards, 16 classes
+m=5 checked all 1 shards, 63 classes
+m=6 checked all 1 shards, 318 classes
+m=7 checked all 1 shards, 2045 classes
+m=8 checked all 1 shards, 16999 classes
+m=9 checked all 1 shards, 183231 classes
+m=10 checked all 8 shards, 2567284 classes
+m=11 checked all 64 shards, 46749427 classes
+m=12 checked all 512 shards, 1104891746 classes
+m=13 checked all 32768 shards, 33823827452 classes
+m=14 checked all 131072 shards, 1338193159771 classes
+m=15 checked all 307200 shards, 68275077901156 classes
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+
+Prior-order predictions
+-----------------------
+Tuffal P(20) = 613844017419 (mod 670442572800)
+Tuffal G(17,3) = 2287685078 (mod 8821612800)
+two 7-cycles P(20) = 3 (mod 49)
+four 5-cycles P(20) = 219 (mod 625)
+direct P(20) combined = 68328543870219 (mod 117327450240000)
+all P(20) combined = 185655994110219 (mod 351982350720000)
+all G(17,3) combined = 99325425878 (mod 308756448000)
+all T(20) transferred = 94785848462234 (mod 351982350720000)
+direct preorder prime-cycle T(20) = 2497424 (mod 9699690)
+P(19) paper check = 163279579 (mod 232792560)
+P(20) on the same modulus = 202829259 (mod 232792560)
+All 18 archived P and 6 archived T modular entries agree.
+Both exact identities and the independent extension and Shearer bounds passed.
+log2(P(20)) = 140.734078307979, inside the archived forecast [140.7340730437, 140.7340818223]
+log2(T(20)) = 140.810810700166, inside the archived forecast [140.8108047783, 140.8108161439]
+
+Prior-order identities
+----------------------
+Verified all 16 lower diagonal moments, G(16,0..4), and P(0..19).
+P(20) = 1140 * G(17,3) -18816143183492388184833225289524409194910701
+T(19) = 689054943207246404281592791142107048261
+T(20) = P(20) + 126643745380427487217552665065418985232015
+
+Shard CRT on all four lanes
+---------------------------
+Independent fixed-cycle stratum certificates from directly enumerated quotient posets
+  m=2 maximum extra lifts=0 modulus=2 residues=1 mod 2
+  m=3 maximum extra lifts=0 modulus=6 residues=1 mod 2,1 mod 3
+  m=4 maximum extra lifts=0 modulus=6 residues=1 mod 2,1 mod 3
+  m=5 maximum extra lifts=0 modulus=30 residues=1 mod 2,1 mod 3,0 mod 5
+  m=6 maximum extra lifts=0 modulus=30 residues=1 mod 2,1 mod 3,3 mod 5
+  m=7 maximum extra lifts=0 modulus=210 residues=1 mod 2,1 mod 3,0 mod 5,1 mod 7
+  m=8 maximum extra lifts=0 modulus=105 residues=1 mod 3,2 mod 5,2 mod 7
+  m=9 maximum extra lifts=3 modulus=35 residues=0 mod 5,2 mod 7
+  m=10 maximum extra lifts=11 modulus=35 residues=3 mod 5,5 mod 7
+  m=11 maximum extra lifts=30 modulus=77 residues=1 mod 7,9 mod 11
+  m=12 maximum extra lifts=54 modulus=77 residues=3 mod 7,0 mod 11
+  m=13 maximum extra lifts=46 modulus=143 residues=0 mod 11,11 mod 13
+  m=14 maximum extra lifts=6 modulus=143 residues=6 mod 11,3 mod 13
+  m=15 maximum extra lifts=0 modulus=143 residues=3 mod 11,8 mod 13
+Reconstructed rows SHA-256 (ASCII m,i,parents,marked,weight,diagonal with LF and no header) f8fe1028720223bc3c9c9958d2b73fbe3b9eb9a6194698ec08961998d38d7c5f
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+Uncompressed table SHA-256 3b21d20f4fa15517f693db3dead00f5de09b04b7b9c1aacd5143891cafbda310
+Canonical shards 471634
+Shard subtotals (marked, weight, diagonal) 1414902
+Prime indices 0 through 3 2305843009213693951 2305843009213693921 2305843009213693907 2305843009213693723
+Smallest and largest two-prime products 5316911983139662859814243716569245761 5316911983139663417828251946283171871
+Smallest three-prime product 12259964326927109245208621359605151873848029643680718881
+All four leave-one-prime-out reconstructions agreed for every subtotal
+All six two-prime reconstructions agreed for every subtotal
+All three disjoint 2+2 partitions agreed for every subtotal
+All one-prime residues agree after reducing the independently recovered values
+Subtotals smaller than each individual prime (marked, weight, diagonal) 1 161780 4
+Largest exact shard subtotals (marked, weight, diagonal) 457692436577730425212777140721616400 1827843759090672523200 213215707167828029030301339048044400
+Weights with pair-only uniqueness from the weight bound 471634
+Diagonals with pair-only uniqueness from positive sums and published stratum anchors 471634
+Marked subtotals with pair-only uniqueness from chain bounds 471539
+Rows where the chain bound admits a second lift (m: count, maximum extra lifts)
+  9: 1, 3
+  10: 4, 4
+  11: 12, 7
+  12: 32, 5
+  13: 40, 2
+  14: 6, 1
+All 471634 marked subtotals are uniquely determined by each of the six prime pairs with the independent anchors
+All shard subtotals have a proved unique lift from any three primes under the production bounds
+PASS
+
+Six separately executed two-lane reconstructions
+------------------------------------------------
+Pair 01 independently certified 1414902 shard subtotals
+Reconstructed rows SHA-256 (ASCII m,i,parents,marked,weight,diagonal with LF and no header) f8fe1028720223bc3c9c9958d2b73fbe3b9eb9a6194698ec08961998d38d7c5f
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+PASS
+Pair 02 independently certified 1414902 shard subtotals
+Reconstructed rows SHA-256 (ASCII m,i,parents,marked,weight,diagonal with LF and no header) f8fe1028720223bc3c9c9958d2b73fbe3b9eb9a6194698ec08961998d38d7c5f
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+PASS
+Pair 03 independently certified 1414902 shard subtotals
+Reconstructed rows SHA-256 (ASCII m,i,parents,marked,weight,diagonal with LF and no header) f8fe1028720223bc3c9c9958d2b73fbe3b9eb9a6194698ec08961998d38d7c5f
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+PASS
+Pair 12 independently certified 1414902 shard subtotals
+Reconstructed rows SHA-256 (ASCII m,i,parents,marked,weight,diagonal with LF and no header) f8fe1028720223bc3c9c9958d2b73fbe3b9eb9a6194698ec08961998d38d7c5f
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+PASS
+Pair 13 independently certified 1414902 shard subtotals
+Reconstructed rows SHA-256 (ASCII m,i,parents,marked,weight,diagonal with LF and no header) f8fe1028720223bc3c9c9958d2b73fbe3b9eb9a6194698ec08961998d38d7c5f
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+PASS
+Pair 23 independently certified 1414902 shard subtotals
+Reconstructed rows SHA-256 (ASCII m,i,parents,marked,weight,diagonal with LF and no header) f8fe1028720223bc3c9c9958d2b73fbe3b9eb9a6194698ec08961998d38d7c5f
+G(17,3) = 18539029019606797121385291203257246065878
+P(20) = 2318349898859360533546006682188851320190219
+T(20) = 2444993644239788020763559347254270305422234
+PASS
+
+Fault injection
+---------------
+Clean first canonical row passed arithmetic and reached the short-fixture coverage guard.
+All 12 single-lane and 18 double-lane +1 perturbations failed at the CRT comparison.
+All six isolated prime pairs accepted arithmetic with the other residues replaced by nonnumeric text.
+
+Public P(19) verifier on its deposit
+------------------------------------
+rows = 307200   malformed = 0
+  parents sum == A000112(15): OK
+  G(16,0): OK   83480529785490157813844256579
+  G(16,1): OK   28441643117705315333254490986318
+  G(16,2): OK   11344858065618251316427764256980898
+  G(16,3): OK   5322963351172775869497071016032650486
+  G(16,4): OK   2954997625790351969485154266039478036626
+VERIFY: PASSED
+
+Cross-check of P(19) and P(20) shard tables
+-------------------------------------------
+P(19) compressed SHA-256 97884428707976ad02dd3d5c4b4177b2e7cfe050f5a081f085464f555c941527
+P(20) compressed SHA-256 643e32da444b117a4bbd7f1c215a08a0ddf50f4c682df9b676bc8e0c19bdc4f4
+Matched 15-point shard IDs and parent counts 307200
+Total 15-point parents 68275077901156
+Reconstructed published G(16,0..4) 83480529785490157813844256579 28441643117705315333254490986318 11344858065618251316427764256980898 5322963351172775869497071016032650486 2954997625790351969485154266039478036626
+P(19) max-ideal and one-point insertion bounds passed for all 307200 P(20) 15-point rows
+Independent P(19)-based upper bounds below every two-prime product
+marked 307200 of 307200
+weight 307200 of 307200
+diagonal 307200 of 307200
+
+Exact small cores and larger-stratum congruences
+------------------------------------------------
+m=0  exact marked, weight and diagonal
+m=1  exact marked, weight and diagonal
+m=2  exact marked, weight and diagonal
+m=3  exact marked, weight and diagonal
+m=4  exact marked, weight and diagonal
+m=5  exact marked, weight and diagonal
+m=6  exact marked, weight and diagonal
+m=7  exact marked, weight and diagonal
+m=8  exact marked, weight and diagonal
+m=9  modulus=15120  marked=9655  weight=271  diagonal=11078
+m=10  modulus=15120  marked=13333  weight=1983  diagonal=6034
+m=11  modulus=166320  marked=92695  weight=124939  diagonal=3878
+m=12  modulus=166320  marked=112717  weight=55179  diagonal=31666
+m=13  modulus=4324320  marked=3350215  weight=2967511  diagonal=2902118
+m=14  modulus=4324320  marked=2716093  weight=3718263  diagonal=3762034
+m=15  modulus=4324320  marked=191095  weight=3407059  diagonal=1906118
+Prime-cycle comparisons passed for marked 85, weight 55, diagonal 95.
+
+Frontier kernel fixtures
+------------------------
+m=14 r=3 chain ideals=15 aut=1 H=926353905
+m=14 r=3 antichain ideals=16384 aut=87178291200 H=23148661127446397892840667
+m=14 r=3 chain plus isolated point ideals=28 aut=1 H=18048753121
+m=14 r=3 asymmetric fork ideals=27 aut=1 H=15469251855
+m=14 r=3 dual fork ideals=27 aut=1 H=15469251855
+m=14 r=3 chain below ten incomparable points ideals=1028 aut=3628800 H=2287182737003242131
+m=15 r=2 chain ideals=16 aut=1 H=18041504
+m=15 r=2 antichain ideals=32768 aut=1307674368000 H=41175226954618547125147
+m=15 r=2 chain plus isolated point ideals=30 aut=1 H=247104800
+m=15 r=2 asymmetric fork ideals=29 aut=1 H=216002683
+m=15 r=2 dual fork ideals=29 aut=1 H=218381969
+m=15 r=2 chain below ten incomparable points ideals=1029 aut=3628800 H=1746705849132607
+PASS: 12 frontier fixtures, 24 native executions, all 12 residue fields per execution.
+
+Worker self-test
+----------------
+Automorphisms agree for all naturally labeled orders through six; 64 explicit kernel checks passed.
+
+Direct enumeration on fixed labeled sets
+----------------------------------------
+n=1: P=1, G(n,3)=8
+n=2: P=3, G(n,3)=118
+n=3: P=19, G(n,3)=2,942
+n=4: P=219, G(n,3)=117,286
+n=5: P=4,231, G(n,3)=7,195,958
+n=6: P=130,023, G(n,3)=660,822,358
+
+Lower-order end-to-end replay
+-----------------------------
+m=0  classes=1  labeled=1
+m=1  classes=1  labeled=1
+m=2  classes=2  labeled=3
+m=3  classes=5  labeled=19
+m=4  classes=16  labeled=219
+m=5  classes=63  labeled=4,231
+m=6  classes=318  labeled=130,023
+m=7  classes=2,045  labeled=6,129,859
+m=8  classes=16,999  labeled=431,723,379
+G(7,3)=88,931,884,742  P(10)=6,611,065,248,783  weighted and digraph6 agree
+G(8,3)=17,250,697,648,246  P(11)=1,396,281,677,105,899  weighted and digraph6 agree
+G(9,3)=4,759,215,340,095,638  P(12)=414,864,951,055,853,499  weighted and digraph6 agree
+
+One-point-insertion and marked-minimum comparison at 13
+-------------------------------------------------------
+P(13)=171,850,728,381,587,059,351 cubic frontier G(10,3)=1,847,052,091,786,573,078  old 0.479128 s  new 0.110406 s  factor 4.340
+
+One-point-insertion and marked-minimum comparison at 14
+-------------------------------------------------------
+P(14)=98,484,324,257,128,207,032,183 cubic frontier G(11,3)=999,208,523,732,653,011,302  old 8.750988 s  new 0.859877 s  factor 10.177
+
+Fixed points for the 7-cycle test and intermediate 5-cycle test
+---------------------------------------------------------------
+n=14  C(2)=2  P(n) mod 49 = 10
+n=15  C(3)=10  P(n) mod 49 = 12
+n=16  C(4)=98  P(n) mod 49 = 2
+n=17  C(5)=1678  P(n) mod 49 = 3
+n=18  C(6)=46922  P(n) mod 49 = 26
+n=19  C(7)=2049550  P(n) mod 49 = 8
+n=20  C(8)=135499898  P(n) mod 49 = 3
+D4=48  twin-free count mod 125 = 100  P(20) mod 125 = 94
+P(20) = 21397563774219 mod 23465490048000
+
+Independent count fixed by four 5-cycles
+----------------------------------------
+3 old orbits, 22069 invariant orders, sum d^1 = 13909628
+2 old orbits, 63 invariant orders, sum d^2 = 2133604
+1 old orbits, 1 invariant orders, sum d^3 = 32768
+0 old orbits, 1 invariant orders, sum d^4 = 1
+Independent Burnside fixed count F4 = 42967959
+
+Native prime-power certificate
+------------------------------
+F3(20) = 153594526449, F4(20) = 42967959
+P(10) mod 25 = 8
+P(11) mod 25 = 24
+P(12) mod 25 = 24
+P(13) mod 25 = 1
+P(14) mod 25 = 8
+P(15) mod 125 = 64
+P(16) mod 125 = 79
+P(17) mod 125 = 26
+P(18) mod 125 = 23
+P(19) mod 125 = 104
+P(20) mod 625 = 219
+P(20) mod 49 = 3
+P(20) = 68328543870219 mod 117327450240000
+
+Forecasts and conjectural checks
+--------------------------------
+Both exact LS0 window inequalities passed for P and T.
+P log2, July instrument = 140.734078307979, inside [140.7340730437, 140.7340818223]
+T log2, July instrument = 140.810810700166, inside [140.8108047783, 140.8108161439]
+P forecast of decimal 23183, binary 110101001110, 141 bits and 43 digits: matches
+T forecast of decimal 244, binary 1110000010001001, 141 bits and 43 digits: matches
+P log2, rival formula = 140.734078307979, outside [140.76, 141.08]
+P log2, saddle model = 140.734078307979, inside [140.721716, 140.757184]
+saddle model increment = 0.559054473331, inside [0.546692, 0.58216]
+P exact Hankel signs at depths 1..11 = +++++++++++, shifted 1..10 = ++++++++++, centered Toeplitz at depth 11 = -
+P threshold from prior moments, ceiling = 2253805566503000173454852526063252966236770, observed P exceeds it = True
+P/n! exact Hankel signs at depths 1..11 = +++++++++++, shifted 1..10 = ++++++++++, centered Toeplitz at depth 11 = -
+P/n! threshold from prior moments, ceiling = 2295636197781982231251960135264315641492727, observed P exceeds it = True
+T exact Hankel signs at depths 1..11 = +++++++++++, shifted 1..10 = ++++++++++, centered Toeplitz at depth 11 = -
+P exceeds the registered odd-quadrature lower threshold 1954445562653874805029465855773424499590606 = True
+P inside archived MOON_2 empirical interval [2.317629336023748471389822e42, 2.320863158239991919076483e42]
+GAL_1 delta9 = 6.470401873626, delta10 = 6.673391707763, rising = True
+GAL_1 rho9 = 0.807922260634, below one = True
+GAL_1 delta10, frozen F3 = 6.673391707763, inside [6.666, 6.692]
+GAL_1 updated limiting-value projection, frozen F4 = 7.527212698278, inside [7.1, 7.9]
+Two-adic finite-difference bound, all 21 cells ending at 20 match = True
+Three-adic step-two conjectural extension missed at start 2, k=9: predicted 219 mod 243, observed 138, difference 162 mod 243
+Three-adic step-two orders that passed = [1, 2, 3, 4, 5, 6, 7, 8]
+Combined proof-grade prediction mod 243 = 138, observed = 138
+P mod 343 = 52, T mod 343 = 139. The July affine forms left the digit E7 unspecified.

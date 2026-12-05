@@ -1,0 +1,39 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  pt/.style={circle,fill=black,inner sep=1.7pt},
+  mn/.style={circle,draw=black,fill=orange!80,inner sep=2.2pt},
+  rel/.style={->,thick,shorten >=1.5pt,shorten <=1.5pt},
+  title/.style={font=\small\itshape}, lab/.style={font=\scriptsize}]
+  \begin{scope}
+    \node[title] at (0,1.68) {one minimum};
+    \node[mn] (a) at (0,0.14) {};
+    \node[pt] (b) at (-0.52,1.02) {}; \node[pt] (c) at (0.52,1.02) {};
+    \draw[rel] (a)--(b); \draw[rel] (a)--(c);
+    \node[lab] at (0,-0.40) {unique-minimum term};
+    \node at (0,-1.00) {$1$};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+    \node[title] at (0,1.68) {two minima};
+    \node[mn] (a) at (-0.52,0.14) {}; \node[mn] (b) at (0.52,0.14) {};
+    \node[pt] (c) at (0,1.02) {};
+    \draw[rel] (a)--(c); \draw[rel] (b)--(c);
+    \node[lab] at (0,-0.40) {one marked pair};
+    \node at (0,-1.00) {$\binom{2}{2}=1$};
+  \end{scope}
+  \begin{scope}[shift={(9.2,0)}]
+    \node[title] at (0,1.68) {three minima};
+    \foreach \x in {-0.70,0,0.70} \node[mn] at (\x,0.44) {};
+    \node[lab] at (0,-0.40) {three pairs and one triple};
+    \node at (0,-1.00) {$\binom{3}{2}-2\binom{3}{3}=1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Each poset enters the sum with total coefficient one.
+Arrows point from smaller to larger elements, and orange dots are minimal
+elements. The poset on the left contributes through its unique minimum.
+The middle poset occurs once when its two minimal elements are marked.
+In the antichain on the right, each of the three pairs can be marked, and
+the triple can be marked once. The coefficient $-2$ on the triple leaves
+one copy of the antichain's contribution.}
+\label{fig:minima}
+\end{figure}

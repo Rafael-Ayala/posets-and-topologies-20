@@ -1,0 +1,12 @@
+{
+  "assembler_sha256": "dea88c32bed0de98ee448acf300035e4f706617268c86029bb81e27ea2c6fa40",
+  "complete_sha256": "fb1b01f26024982eabb1d3793dce839906f4be169666394b2f8ac5f0114f8bb9",
+  "grid": {
+    "done": 471634
+  },
+  "identity_sha256": "2e24c3e54358e4ab56821e369702cf2ecef22db9c1c449ddb98901c6cb9a2805",
+  "parent_reference_sha256": "994913fb774afbe91d2e9829c712bd6763e62b059c6363e219c298904377bdfc",
+  "partial": false,
+  "rows": 471634,
+  "source_table_sha256": "3b21d20f4fa15517f693db3dead00f5de09b04b7b9c1aacd5143891cafbda310"
+}

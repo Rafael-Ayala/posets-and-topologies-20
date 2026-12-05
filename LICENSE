@@ -1,0 +1,17 @@
+Third-party and historical materials
+
+The files data/d_histograms.txt and data/moments.csv are from Rafael Ayala's
+posets-and-topologies-19, commit 704b5eab45ded166ed8fbfa4ed3de81b5eed5ee5.
+The file data/m15-parents.tsv contains the first two columns (shard and
+parents) from that deposit's data/shards.csv.gz, with a tab separator and
+the header removed. These three files are covered by the original Creative
+Commons Attribution 4.0 International data license, reproduced verbatim
+in data/licenses/P19-DATA.txt. Its references to the data directory and
+the MIT code license apply to that original 19-point deposit.
+
+The nauty 2.8.9 source distribution in vendor/nauty/ is provided with its
+original COPYRIGHT and LICENSE-2.0.txt. This includes Gunnar Brinkmann's
+genposetg. No changes have been made to the distributed source archive.
+
+The licensing terms for the new P(20) code, data and manuscript are pending
+the author's release decision.

@@ -1,0 +1,862 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{float}
+\newfloat{algorithm}{tbp}{loa}
+\floatname{algorithm}{Algorithm}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Ptwenty}{2{,}318{,}349{,}898{,}859{,}360{,}533{,}546{,}006{,}682{,}188{,}851{,}320{,}190{,}219}
+\newcommand{\Ttwenty}{2{,}444{,}993{,}644{,}239{,}788{,}020{,}763{,}559{,}347{,}254{,}270{,}305{,}422{,}234}
+\newcommand{\Gseventeen}{18{,}539{,}029{,}019{,}606{,}797{,}121{,}385{,}291{,}203{,}257{,}246{,}065{,}878}
+\newcommand{\affineconstant}{18{,}816{,}143{,}183{,}492{,}388{,}184{,}833{,}225{,}289{,}524{,}409{,}194{,}910{,}701}
+\newcommand{\topoffset}{126{,}643{,}745{,}380{,}427{,}487{,}217{,}552{,}665{,}065{,}418{,}985{,}232{,}015}
+
+\title{\bf The number of labeled partial orders and topologies on 20 points}
+\author{Rafael Ayala\thanks{\texttt{rayala@us.es}}\\
+{\small Department of Computer Science and Artificial Intelligence, Universidad de Sevilla, Seville, Spain}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The number of labeled partial orders, or equivalently labeled $T_0$ topologies,
+on a set of twenty points is
+\[
+  P(20)=\Ptwenty.
+\]
+The Stirling transform gives $T(20)=\Ttwenty$ labeled topologies in all.
+Our previous computation for nineteen points already supplied all but one term in the
+Ern\'e--Stege formula for $P(20)$. The missing term, $G(17,3)$, counts
+the ways to choose a partially ordered set (poset) on seventeen labeled
+points and an ordered triple of its downward closed subsets. The same
+subset may occur more than once. To evaluate the sum, we distinguish two
+cases according to the number of minimal points, those with no point
+strictly below them. If just one point is minimal, deleting it leaves a
+sixteen-point poset, and the sums needed for this case are known
+from the nineteen-point computation. Otherwise we delete two or more
+specified minimal points and use inclusion--exclusion to account for the
+different choices. This leaves at most fifteen points. In the fifteen-point
+case, a fixed number of passes over the downward closed subsets of each
+remaining poset counts all ways to reattach the two points and choose
+the three subsets of the resulting poset. The results agree with the
+residues predicted by Tuffal for both $P(20)$ and $G(17,3)$. A table of partial
+sums permits reconstruction of both numbers from the residues of the individual
+blocks of the computation.
+\end{abstract}
+
+\section{Introduction}
+
+A topology on a finite set $X$ is a family of subsets of $X$ satisfying
+two rules. The family contains the empty set and $X$ itself. Whenever two
+subsets belong to the family, so do their union and their intersection.
+The subsets in the family are called \emph{open} in this topology.
+For example, on $X=\{a,b,c\}$, if $\{a,b\}$ and $\{b,c\}$ are open,
+then their intersection $\{b\}$ must also be open. Their union is $X$
+itself. The five sets $\varnothing$, $\{b\}$, $\{a,b\}$, $\{b,c\}$
+and $X$ form a topology.
+
+For the two-point set $X=\{a,b\}$, the only subsets besides $\varnothing$
+and $X$ are the singletons $\{a\}$ and $\{b\}$. Either singleton alone,
+both, or neither can be open. These four choices give all the topologies
+on $X$.
+For instance, in $\{\varnothing,\{a\},X\}$ the only open singleton is
+$\{a\}$. The three sets are nested, so the union of any two is the
+larger of the two and their intersection is the smaller.
+
+This topology can also be described by a partial order on its two points.
+The only open set containing $b$ is $\{a,b\}$, while $a$ also occurs on
+its own in the open set $\{a\}$. Placing $a$ below $b$, written $a<b$,
+records this dependence. Of the four subsets, only $\{b\}$ contains $b$
+without $a$. The other three are precisely the open sets, so the comparison
+recovers the topology.
+
+The same reasoning gives $b<a$ for the topology whose only open
+singleton is $\{b\}$. When both singletons are open, neither point
+requires the other, so the two points are incomparable. This accounts
+for all three partial orders on $\{a,b\}$. In the fourth topology
+neither singleton is open, so $a$ and $b$ belong to exactly the same
+open sets.
+
+Every finite topology partitions its points into blocks. Two points are
+in the same block exactly when they belong to the same open sets. Each
+open set is therefore a union of whole blocks. For example, the topology
+$\{\varnothing,\{a,b\},X\}$ on $X=\{a,b,c\}$ has two blocks,
+$B=\{a,b\}$ and $C=\{c\}$. On the set of blocks $\{B,C\}$, the three
+open sets become $\varnothing$, $\{B\}$ and $\{B,C\}$, respectively.
+The open set $\{B\}$ distinguishes $B$ from $C$, although no open set
+on $X$ distinguishes $a$ from $b$.
+
+In general, a collection of blocks is open when its union is open in the
+original topology. This defines a topology on the set of blocks. A
+topology is called $T_0$ if, for each pair of distinct points, some open
+set contains exactly one of them. The topology on the blocks is always
+$T_0$, since points in different blocks differ in their membership in
+at least one original open set.
+The original topology is $T_0$ precisely when every block is a singleton.
+
+As in the two-point example, the open sets on the blocks determine a
+partial order. For blocks $B,C$, the relation $B\le C$ means that every
+open set containing $C$ also contains $B$. For the fixed partition
+$B=\{a,b\}$, $C=\{c\}$, the only possible open sets besides
+$\varnothing$ and $X$ are $B$ and $C$. At least one of these two must be
+open, since otherwise all three points would belong to a single block.
+If $B$ is the only additional open set, the order is $B<C$. If $C$ is
+the only addition, the order is $C<B$. If both are open, the blocks are incomparable.
+Thus this one partition gives three topologies, one for each of the three
+partial orders on $\{B,C\}$.
+
+For any fixed partition, an order on the blocks gives a topology on the
+original set. A union of blocks is open exactly when it contains $B$
+whenever it contains $C$, for every pair $B<C$ in the order. For
+instance, when $B=\{a,b\}$ lies below $C=\{c\}$, the smallest open
+set containing $B$ is $\{a,b\}$, while the smallest one containing
+$C$ is all of $\{a,b,c\}$.
+
+In a finite topology, the open sets containing a given block $C$ form a
+finite family. Intersecting the sets in this family one at a time gives
+an open set at each step, since the intersection of two open sets is open.
+The result is the smallest open set containing $C$. A block $B$ belongs
+to this smallest open set exactly when every open set containing $C$
+also contains $B$. This is the definition of $B\le C$. The smallest
+open set containing $C$ is therefore the union of $C$ and all the blocks
+strictly below it.
+
+Taking unions of these smallest open sets gives the whole topology.
+For example, when the two blocks $B$ and $C$ are incomparable, each
+block is its own smallest open set. The possible unions are
+$\varnothing$, $B$, $C$ and $B\cup C$. In general, every open set
+contains the smallest open set of each of its blocks. The union of
+these smallest open sets covers every block of the original open set
+and contains no point outside it. Conversely, any union of smallest open
+sets is open.
+
+In a labeled topology on $[n]$, the points are the integers $1,\ldots,n$.
+Once the partition is fixed, each block is identified by the elements it
+contains. For example, $\{1,2\}<\{3\}$ and $\{3\}<\{1,2\}$ count
+as different orders on the same two blocks. For $k$ blocks the number
+of orders is $P(k)$, the number of partial orders on a set of $k$
+distinguishable elements. Each order gives one topology with that
+partition. There are $S(n,k)$ partitions of $[n]$ into $k$ nonempty
+blocks, so the total number $T(n)$ of labeled topologies is
+\begin{equation}\label{eq:stirling}
+ T(n)=\sum_{k=0}^n S(n,k)P(k).
+\end{equation}
+The sequences
+$P(n)$ and $T(n)$ are \texttt{A001035} and \texttt{A000798},
+respectively~\cite{OEIS}.
+At $n=2$, the partition into two singleton blocks gives the three topologies
+from partial orders. Putting both points in one block gives the fourth.
+Since the counts through nineteen points are known and $S(20,20)=1$,
+$P(20)$ is the only new term needed for $T(20)$.
+
+A set of points equipped with a partial order is called a \emph{poset}.
+Ern\'e and Stege~\cite{ErneStege} related labeled counts to the numbers of
+antichains in smaller posets. Heitzig and Reinhold~\cite{HeitzigReinhold}
+generated the unlabeled posets on fourteen points and obtained the labeled
+count through sixteen. Brinkmann and McKay~\cite{BrinkmannMcKay} generated the
+unlabeled posets on sixteen points and obtained the labeled counts on seventeen
+and eighteen. For nineteen points~\cite{Ayala19}, the remaining sum in the
+Ern\'e--Stege formula could be found by inserting a single point into
+fifteen-point posets. Applying this last procedure one size higher would visit
+$4{,}483{,}130{,}665{,}195{,}087$ unlabeled sixteen-point posets. There are
+$68{,}275{,}077{,}901{,}156$ on fifteen points, a factor of about 66 fewer.
+We compute the missing seventeen-point moment by enumerating posets on at
+most fifteen points.
+
+Tuffal~\cite[Proposition~8.13 and Remark~8.14]{Tuffal} gave a reduction to
+blocks of at most fifteen points by distinguishing a point and partitioning the
+others according to their relation to it. Some terms of that reduction involve
+pairs of smaller posets. We use a different decomposition. A nonempty finite
+poset either has a least element, which lies below every other point, or has
+at least two minimal elements. In the second case, deleting specified minimal
+points leaves a \emph{single} smaller poset. We count all ways to reattach
+those points and choose three downward closed subsets of the resulting poset.
+Section~\ref{sec:method} derives that count, including a complete
+three-point example. Section~\ref{sec:computation} describes the sweep and
+the independent checks. The final values are collected in
+Section~\ref{sec:results}.
+
+\section{Method}\label{sec:method}
+
+\subsection{The missing moment}\label{sec:moment}
+
+An \emph{order ideal}, or simply an \emph{ideal}, of a poset $Q$ is a
+downward closed subset. If it contains $y$, it contains every $x\le y$.
+For example, the three open sets of the chain $a<b$ in the introduction
+are its three ideals. Together, all the ideals of $Q$, ordered by
+inclusion, form its \emph{ideal lattice} $\J(Q)$. In this lattice the
+meet of two ideals is their intersection and their join is their union.
+The number of ideals of $Q$ is $d(Q)=|\J(Q)|$.
+Every ideal is determined by its maximal elements, which form an antichain.
+Conversely, taking all points below or equal to a member of an antichain
+gives its ideal. Thus $d(Q)$ also counts the antichains,
+including the empty one. The moment
+\begin{equation}\label{eq:moment}
+ G(m,k)=\sum_{Q\text{ on }[m]}d(Q)^k
+       =\sum_{Q\in\mathcal P_m}\frac{m!}{|\Aut Q|}\,d(Q)^k
+\end{equation}
+counts the ways to choose a labeled poset and an ordered $k$-tuple of its
+ideals. Repetitions are allowed. In the second sum $\mathcal P_m$ contains one representative of each
+isomorphism class. The group $\Aut Q$ consists of the permutations of its
+points that preserve the order. Dividing by its size counts all the different
+labelings of this one shape. On two points the chain has two labelings and
+three ideals, and the antichain has one labeling and four ideals. Hence
+$G(2,3)=2\cdot3^3+4^3=118$. The zeroth moment is $P(m)$.
+
+The reduction of Ern\'e and Stege~\cite{ErneStege,Ayala19} uses a single
+diagonal of this array of moments,
+\begin{equation}\label{eq:reduction}
+ P(N)=\binom{N+1}{2}P(N-1)
+ -\sum_{m=0}^{N-3}(-1)^{N-m}\binom{N-1-m}{2}\binom Nm G(m,N-m).
+\end{equation}
+Figure~\ref{fig:diagonal} shows the part of the diagonal that matters for
+twenty points. For $m\le15$ the nineteen-point deposit~\cite{data19} gives
+the number $h_m(d)$ of labeled $m$-point posets with $d$ ideals. Multiplying
+each histogram entry by $d^{20-m}$ and summing recovers $G(m,20-m)$. The same
+deposit gives $G(16,4)$, calculated from one-point insertions. The last entry
+is $G(17,3)$. Its coefficient is $\binom{20}{3}=1140$, whereas that of
+$G(16,4)$ is $-3\binom{20}{4}=-14535$. Substitution of the known inputs gives
+\begin{equation}\label{eq:affine}
+ P(20)=1140\,G(17,3)-A,\qquad
+ A=\affineconstant.
+\end{equation}
+Here $A$ collects the lower moments and the term $210P(19)$ with the sign
+indicated in~\eqref{eq:affine}.
+
+\input{figures/diagonal}
+
+\subsection{Counting by specified minima}\label{sec:minima}
+
+A \emph{minimal} point has no point strictly below it. Several points can
+be minimal, as the two lower points of the fork in Figure~\ref{fig:minima}
+illustrate. The \emph{specified minima} are points required to be minimal.
+For a fixed set of $r$ points of $[n]$, $F_r(n)$ is the sum of $d(P)^3$
+over labeled posets $P$ on $[n]$ in which each of those points is minimal.
+Other points may also be minimal. By symmetry the sum is the same for every
+choice of the $r$ points.
+
+\begin{proposition}\label{prop:minima}
+For $n\ge1$,
+\begin{equation}\label{eq:minima}
+ G(n,3)=n\sum_{j=0}^3\binom3jG(n-1,j)
+       +\sum_{r=2}^n(-1)^r(r-1)\binom nr F_r(n).
+\end{equation}
+\end{proposition}
+\begin{proof}
+A poset with $t$ minimal elements admits $\binom tr$ ways to mark $r$ of them.
+For $t\ge2$, the alternating binomial sum
+$\sum_{r=0}^t(-1)^r(r-1)\binom tr$ vanishes by the binomial theorem and its
+first derivative. Its $r=0$ term is $-1$ and its $r=1$ term is zero. Removing
+those two terms leaves $1$, so the poset contributes exactly once. For
+$t=3$ there are three choices of a pair and one choice of a triple,
+giving $3-2=1$.
+
+It remains to account for the posets with $t=1$. Starting at any point and
+moving downwards ends at a minimal point, so the unique minimal point lies
+below all others. Deleting it gives an arbitrary poset $R$ on the remaining
+points. The nonempty ideals of the original poset are obtained by adjoining
+the minimum to an ideal of $R$. There is also the empty ideal, giving
+$1+d(R)$ choices altogether. There are $n$ choices for the label of the
+minimum. The binomial expansion of $(1+d(R))^3$, summed over $R$ for
+each label, gives the first term of~\eqref{eq:minima}.
+\end{proof}
+
+\input{figures/minima}
+
+For $n=17$ the unique-minimum term uses only $G(16,0),\ldots,G(16,3)$.
+In a term $F_r(17)$ of the second sum, deleting the $r$ specified
+points leaves a poset $Q$ on $m=17-r$ points, called the \emph{core}. No two of
+the deleted points are comparable. Each can be attached below any upward
+closed subset (an \emph{upset}) of the core, including the empty subset.
+The choices are independent. Deleting the specified points recovers $Q$,
+and their upper neighborhoods determine the attachments. Each attachment
+contributes the cube of the number of ideals of the extended poset.
+The sum of these cubes over all attachments to $Q$ is $H_r(Q)$. It follows that
+\begin{equation}\label{eq:core}
+ F_r(n)=\sum_{Q\in\mathcal P_{n-r}}\frac{(n-r)!}{|\Aut Q|}\,H_r(Q).
+\end{equation}
+The factor $\binom nr$ in~\eqref{eq:minima} chooses the marked labels. The
+labeling weight in~\eqref{eq:core} applies only to the core. Even when two
+marked points have the same upset, they keep their own labels.
+
+\subsection{Two minima and the fifteen-point sweep}\label{sec:two}
+
+The attachments of two specified minima $x,y$ are determined by two
+ideals $A,B$ of the core $Q$. These are the complements of the upsets
+above $x,y$, respectively. The ideal lattice $L=\J(Q)$ has $d=|L|$
+members. For $K\in L$, the number of ideals contained in $K$ is
+\[
+ s(K)=|\{D\in L:D\subseteq K\}|.
+\]
+For fixed attachments $A,B$, $W(A,B)$ counts the ideals of the
+extended poset. If $E$ is one of these ideals, $E\cap Q$ is an ideal of $Q$,
+called the \emph{trace} of $E$ on the core. If $E$ contains both new points,
+any of the $d$ core ideals can be its trace. If $E$ omits $x$ and contains
+$y$, it cannot contain any point above $x$, so its trace is a subset of $A$.
+This gives $s(A)$ choices. Omitting $y$ alone gives $s(B)$. Omitting both
+requires the trace to be a subset of $A\cap B$. Consequently
+\begin{equation}\label{eq:two}
+ W(A,B)=d+s(A)+s(B)+s(A\cap B),\qquad H_2(Q)=\sum_{A,B\in L}W(A,B)^3 .
+\end{equation}
+Here the cube chooses three ideals of the \emph{same} extension. Cubing
+after summing over attachments would allow the three ideals to belong to
+different posets.
+
+\input{figures/two-minima}
+
+\paragraph{Example.} The one-point core $Q=\{c\}$ has two ideals.
+Figure~\ref{fig:two-minima} draws all four attachments. With neither $x$ nor
+$y$ below $c$ the three points are independent, giving $8$ ideals.
+A single relation gives a chain and an isolated point, with $3\cdot2=6$
+ideals. With both relations, four ideals omit $c$ and just one contains it.
+Thus $F_2(3)=8^3+2\cdot6^3+5^3=1069$. With all three points specified as
+minimal there is only the antichain, so $F_3(3)=8^3=512$.
+Any of the three points can be the least element. Deleting it leaves either
+the two-point antichain or one of the two labeled chains. The whole computation
+of~\eqref{eq:minima} on three points is therefore
+\begin{equation}\label{eq:threecheck}
+ G(3,3)=3(5^3+2\cdot4^3)+3\cdot1069-2\cdot512=2942 .
+\end{equation}
+For comparison, the nineteen labeled three-point posets have ideal counts
+$4,5,6,8$ with respective multiplicities $6,6,6,1$. Their cubes give the
+same $2942$ by direct summation.
+
+There are $d^2$ ordered pairs $A,B$ in~\eqref{eq:two}. On a fifteen-point
+antichain, $d=2^{15}$, so a direct evaluation would already examine over a
+billion pairs for this one core. The dependence on the pair occurs only
+through the two individual ideals and their intersection. For each ideal $K$,
+the pairs $(A,B)$ in which both ideals contain $K$ can be counted together.
+
+For a function $f$ on $L$, its \emph{downward zeta transform} is
+$(Z_\downarrow f)(K)=\sum_{D\subseteq K}f(D)$. Its upward transform
+$Z_\uparrow f$ sums instead over $D\supseteq K$. Both sums run over ideals.
+The inverse $Z_\downarrow^{-1}$ recovers $f$ from its partial sums by
+subtraction, beginning with the smallest ideal. For nonnegative integers
+$a,b,e$, the functions $u_a=Z_\uparrow(s^a)$ and
+$v_e=Z_\downarrow^{-1}(s^e)$, with zeroth powers equal to one, give
+\begin{equation}\label{eq:meet}
+ \sum_{A,B\in L}s(A)^a s(B)^b s(A\cap B)^e
+   =\sum_{K\in L} v_e(K)u_a(K)u_b(K).
+\end{equation}
+Indeed, $s(A\cap B)^e=\sum_{K\subseteq A\cap B}v_e(K)$. For fixed $K$, the
+two sums over $A\supseteq K$ and $B\supseteq K$ can be taken separately.
+For the two-point antichain Figure~\ref{fig:meet-sum} works out one such sum
+with $a=b=0$ and $e=2$. Sixteen ordered pairs reduce to four terms.
+
+\input{figures/meet-sum}
+
+Every term in the expansion of $W(A,B)^3$ has the form on the left
+of~\eqref{eq:meet}, multiplied by a constant power of $d$ and a multinomial
+coefficient. There are twenty monomials before collecting terms related by symmetry.
+The zeta transforms on the ideal lattice of an $m$-point poset can be
+performed in $O(md)$ additions~\cite{BHKKNP}. The sweep starts with a value
+at each ideal and visits the core points in a linear extension, an ordering
+in which each point follows all its predecessors. At point $q$, the sweep
+adds the value at each ideal $D$ omitting $q$ to the value at $D\cup\{q\}$
+whenever the latter is an ideal. For an initial entry at $I$ to reach
+$J\supseteq I$ there is just one such path, adding the points of $J\setminus I$
+in the given order. Each intermediate subset is an ideal because all
+predecessors of each added point have already appeared. This gives
+$Z_\downarrow$ at all entries.
+Reversing the operations and subtracting inverts it. The upward transform
+follows by reversing inclusions. Thus the pair sum on a fifteen-point core
+takes $O(md)$ arithmetic operations after its ideal lattice is constructed.
+The implementation keeps a $2^m$-entry index from subsets to ideals and at
+most $md$ directed edges between ideals. These storage costs and the cost of
+generating the core are separate from the arithmetic bound.
+
+\subsection{Three ideal traces on the smaller cores}\label{sec:three}
+
+When $r$ minima are specified, listing all their attachments would require
+$d^r$ choices. The count can also be grouped by the traces $I_i=E_i\cap Q$
+of the three chosen ideals $E_1,E_2,E_3$ on the core. Each triple of traces
+contributes the number of compatible attachments and memberships of the new
+points in the three ideals. For $U\in L$, the number of core ideals
+containing $U$ is $t(U)=|\{D\in L:U\subseteq D\}|$. For each new minimal
+point, the set $S\subseteq\{1,2,3\}$ records the indices $i$ for which
+$E_i$ omits that point.
+None of the traces $I_a$ for $a\in S$ can then meet its upper neighborhood.
+The complement of that neighborhood can be any core ideal containing their
+union, giving $t(\bigcup_{a\in S}I_a)$ choices. Summing over all eight $S$
+counts every choice for this one minimum. Its attachment and memberships
+can now be chosen independently for each of the $r$ marked points. Therefore
+\begin{equation}\label{eq:trace}
+ H_r(Q)=\sum_{I_1,I_2,I_3\in L}
+   \left[\sum_{S\subseteq\{1,2,3\}}
+     t\!\left(\bigcup_{a\in S} I_a\right)\right]^r .
+\end{equation}
+The empty union is the empty ideal and contributes $t(\varnothing)=d$.
+Nothing in this argument requires $r\ge3$, so~\eqref{eq:trace} also gives
+a second way to check the two-minimum formula.
+
+\input{figures/traces}
+
+\paragraph{The one-point core again.} If exactly $k$ of the three traces
+contain $c$, there are eight choices of memberships for a new minimum
+incomparable to $c$. If it lies below $c$, the $k$ ideals containing $c$
+must contain it, leaving $2^{3-k}$ choices. Figure~\ref{fig:traces} gives
+$8+2=10$ when $k=2$. Summing over all ordered triples of traces on this core gives
+\[
+ H_r(\{c\})=16^r+3\cdot12^r+3\cdot10^r+9^r .
+\]
+At $r=2$ this is $1069$ again. This time the terms group the configurations
+by the three traces, whereas Figure~\ref{fig:two-minima} groups them by the
+two attachments.
+
+For a fixed third trace $I_3=Y$, the function $g(X)=t(X)+t(X\cup Y)$
+groups the terms in the bracket in~\eqref{eq:trace} into the sum
+$g(\varnothing)+g(I_1)+g(I_2)+g(I_1\cup I_2)$.
+Grouping the constant $g(\varnothing)$ with the last term leaves three
+summands, so the expansion of the $r$th power has $\binom{r+2}{2}$ monomials.
+For fixed $Y$, the order-dual of
+\eqref{eq:meet} evaluates their double sums, with upward and downward
+transforms interchanged and unions in place of intersections. Each $Y$ takes
+$O(rmd+r^2d)$ arithmetic operations, so the full core takes
+$O((rm+r^2)d^2)$. The arrays of transformed powers occupy $O(rd)$ entries,
+in addition to the ideal lattice and its indexing. This is the formula used
+when $r\ge4$.
+
+\subsection{The fourteen-point case}\label{sec:fourteen}
+
+For $m=14$ there are three specified minimal points. Here $r=3$, and a
+binary matrix records which of the three ideals $E_i$ of the extension
+omit each specified point $x_j$. Row $i$ corresponds to $E_i$, column $j$
+to $x_j$, and the entry is one precisely when $x_j\notin E_i$.
+There are $2^9=512$ binary matrices. For a given matrix the remaining
+choices are the three traces $I_i=E_i\cap Q$ and the three core ideals $J_j$
+complementary to the upper neighborhoods of the $x_j$ in $Q$. A one in cell
+$(i,j)$ imposes the condition $I_i\subseteq J_j$. A zero imposes no
+condition. In the corresponding bipartite graph $B$, row $i$ and column
+$j$ are joined by an edge exactly when entry $(i,j)$ is one. Each vertex
+receives a core ideal, and $h_B(L)$ counts the assignments that satisfy
+all the edge conditions.
+The contribution sought is
+\begin{equation}\label{eq:graphs}
+ H_3(Q)=\sum_{B\subseteq K_{3,3}}h_B(\J(Q)).
+\end{equation}
+For the matrix with no ones the six ideals are arbitrary, giving $d^6$.
+For a single one there are $\sum_{I\in L}t(I)$ ways to choose the two
+incident ideals, and $d^4$ choices for the other four. A leaf in any larger
+graph can be summed out by exactly this operation, keeping the ideal at its
+neighbor fixed.
+
+\input{figures/rank-three}
+
+Permuting the three rows or the three columns preserves the count. The
+$512$ matrices fall into $36$ classes under these permutations. In $34$
+classes the edge conditions can be split recursively. For example, if two
+left vertices have the same neighbors, those neighbors must contain the
+\emph{union} of their ideals. Grouping pairs of ideals by that union leaves
+one boundary ideal to carry forward. A downward zeta transform counts
+pairs with union inside $K$ by multiplying the two counts for ideals inside
+$K$. Its inverse gives the count for union exactly $K$. On the right the
+same argument uses intersection and the upward transform. More generally, a part can be represented by one boundary ideal when
+all its vertices with an outside neighbor have exactly the same outside
+neighbors. Those vertices lie on one side of the bipartition, so their union
+or intersection records the exterior conditions. The program tries the splits
+of each vertex subset into two smaller parts. Products, unions, intersections
+and sums over a comparable pair combine their entries. Checking these splits
+on the $512$ matrices gives the stated classification.
+
+The other two classes, drawn in Figure~\ref{fig:rank-three}, are a six-cycle
+and a domino (two squares with a common edge). They occur with multiplicities
+six and eighteen. Both can be counted with the same array. A three-edge
+path with core ideals $X$ and $Y$ at its left and right endpoints has the
+form $X\subseteq V\supseteq U\subseteq Y$. Each core ideal $U\subseteq Y$
+can be paired with any core ideal $V\supseteq X\cup U$. Thus the
+number of fillings is
+\[
+ b(X,Y)=\sum_{U\subseteq Y}t(X\cup U).
+\]
+For fixed $X$ this is a single downward zeta transform. Two internally
+disjoint paths between the same endpoints form the cycle, so the internal
+choices give $b(X,Y)^2$. Adding the edge $X\subseteq Y$ produces the domino.
+The total contribution of these two classes to~\eqref{eq:graphs} is
+\begin{equation}\label{eq:residual}
+ 6\sum_{X,Y\in L} b(X,Y)^2
+ \;+\;18\sum_{\substack{X,Y\in L\\X\subseteq Y}} b(X,Y)^2 .
+\end{equation}
+A fixed number of transforms computes the first $34$ classes. One transform
+per $X$ computes the two sums in~\eqref{eq:residual}. This takes $O(md^2)$
+arithmetic operations on a connected core. If $Q$ has components $Q_i$,
+an ideal of $Q$ is determined by one ideal of each $Q_i$, and inclusion
+can be tested separately on each component. Hence
+$h_B(\J(Q))=\prod_i h_B(\J(Q_i))$. The multiplication is done for each given $B$
+before summing over the matrices in~\eqref{eq:graphs}. This saves the
+full-lattice transform on, for example, the fourteen-point antichain, which
+has $16{,}384$ ideals but consists of fourteen one-point components.
+
+\section{Computation and validation}\label{sec:computation}
+
+\subsection{The sweep}\label{sec:sweep}
+
+We used \texttt{genposetg} from nauty 2.8.9 to generate one representative of
+each isomorphism class of $m$-point posets~\cite{BrinkmannMcKay,McKay98,nauty}. Its output can be
+partitioned deterministically into disjoint blocks, or \emph{shards}. For
+each representative the worker reads the directed graph, recovers the
+partial order, finds the size of its automorphism group and lists its
+ideals. For example, an
+antichain on $m$ points has $m!$ automorphisms and contributes once to a
+labeled sum, while a chain has one automorphism and contributes $m!$ times.
+The worker carries three integers for each shard, listed in
+Algorithm~\ref{alg:harvest}. The first is the marked sum from
+\eqref{eq:core}. The second is the sum of labeling weights and the third is
+the lower diagonal moment over the same cores. Earlier counts supply
+independent checks on the last two sums.
+
+\begin{algorithm}[!htbp]
+\caption{Shard computation for core size $m$ and $r=17-m$ specified minima.}
+\label{alg:harvest}
+\vspace{2pt}\hrule\vspace{5pt}
+\noindent
+Parent count $c\gets0$\\
+$(H_p,W_p,D_p)\gets(0,0,0)$ for each of the four production primes $p$\\
+\textbf{For each} core $Q$ assigned to the shard\\
+\hspace*{1.3em}$L\gets\J(Q)$, \quad $d\gets|L|$, \quad $w\gets m!/|\Aut Q|$\\
+\hspace*{1.3em}\textbf{If} $r=2$, \quad $h\gets H_2(Q)$ by~\eqref{eq:meet}\\
+\hspace*{1.3em}\textbf{If} $r=3$, \quad $h\gets H_3(Q)$ by~\eqref{eq:graphs} and~\eqref{eq:residual}\\
+\hspace*{1.3em}\textbf{If} $r\ge4$, \quad $h\gets H_r(Q)$ by the transforms in Section~\ref{sec:three}\\
+\hspace*{1.3em}\textbf{For each} production prime $p$\\
+\hspace*{2.6em}$(H_p,W_p,D_p)\gets(H_p+wh,\,W_p+w,\,D_p+wd^{r+3})\bmod p$\\
+\hspace*{1.3em}$c\gets c+1$\\
+\textbf{Output}\quad Shard index, parent count $c$ and the four triples $(H_p,W_p,D_p)$.
+\vspace{4pt}\hrule
+\end{algorithm}
+
+The generator assigns each shard a fixed index, so a resumed job can
+finish the shard under its original index. The final assembly
+accepts one complete row for every index and checks that the index ranges
+cover all sixteen core sizes. Table~\ref{tab:shards} gives their sizes. The
+fifteen-point partition has the same $307{,}200$ shard indices as the
+nineteen-point deposit. Each index has the same parent count in both tables.
+
+\begin{table}[tbp]
+\centering
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Core size $m$ & Unlabeled cores & Shards\\
+\midrule
+$0$--$9$ & $202{,}681$ & $10$\\
+$10$ & $2{,}567{,}284$ & $8$\\
+$11$ & $46{,}749{,}427$ & $64$\\
+$12$ & $1{,}104{,}891{,}746$ & $512$\\
+$13$ & $33{,}823{,}827{,}452$ & $32{,}768$\\
+$14$ & $1{,}338{,}193{,}159{,}771$ & $131{,}072$\\
+$15$ & $68{,}275{,}077{,}901{,}156$ & $307{,}200$\\
+\midrule
+Total & $69{,}648{,}249{,}299{,}517$ & $471{,}634$\\
+\bottomrule
+\end{tabular}
+\caption{The generator partition for $G(17,3)$. A core of size $m$ stands
+for all ways to attach $17-m$ specified minima. Each size from zero through
+nine occupies one shard. The empty poset at size zero contributes the case
+of seventeen specified minima.}
+\label{tab:shards}
+\end{table}
+
+\subsection{Residues and integer reconstruction}\label{sec:crt}
+
+One shard contains contributions from many cores. To avoid carrying a large
+integer through the inner loop, we accumulate residues separately for the
+four primes used in the nineteen-point sweep,
+\[
+\begin{array}{ll}
+ p_0=2{,}305{,}843{,}009{,}213{,}693{,}951, &
+ p_1=2{,}305{,}843{,}009{,}213{,}693{,}921,\\
+ p_2=2{,}305{,}843{,}009{,}213{,}693{,}907, &
+ p_3=2{,}305{,}843{,}009{,}213{,}693{,}723 .
+\end{array}
+\]
+A core admits at most $2^{mr}$ attachments, each with at most $2^{51}$ ordered triples of
+ideals. Here $m+r=17$, so $mr\le72$ and $H_r(Q)\le2^{123}$ fits in
+128 bits. The worker reduces this value modulo each prime before multiplying
+by the labeling weight.
+The Chinese remainder theorem recovers a nonnegative integer uniquely from
+its residues when an upper bound is smaller than the product of the primes
+used. The marked sum counts labeled posets on seventeen points in which
+the specified points are minimal, each with an ordered triple of its ideals.
+There are at most
+$P(17)2^{51}$ such objects in any whole stratum and therefore in any shard.
+This bound is already smaller than the product of any three production
+primes. The labeling weight and the diagonal sum also have prior bounds
+from the published $P(m)$ and $G(m,20-m)$. The assembler reconstructed the
+three sums in every row from three primes, checked their allowed ranges and
+compared the result modulo the fourth prime with the fourth recorded residue.
+Figure~\ref{fig:residues} illustrates the reconstruction on the one-point
+core using four small primes.
+
+\input{figures/residues}
+
+After the run we also read the table six times, using only the columns
+belonging to the chosen pair of primes in each pass. All six pairs recovered
+the same $1{,}414{,}902$ integers, one marked sum, one weight and one diagonal
+sum for each of the $471{,}634$ shards. The sharpness of the bound matters
+here. Knowing after the fact that an integer is smaller than a pair product
+does not certify from that pair alone that a larger representative was
+impossible. For the weight, the parent count times $m!$ bounds each row.
+For the diagonal, the least nonnegative representatives already sum to the
+published diagonal at each size, so increasing even one of them is
+impossible. For the marked sum we used bounds on the numbers of core ideals
+containing the three traces in~\eqref{eq:trace}. Independent congruences
+settled the remaining $95$ rows.
+
+For a concrete instance of the latter argument, four ten-point rows admit
+higher representatives if only their separate size bounds are used. For a
+fixed prime-pair product $M$, increasing any of their values adds a
+nonnegative multiple of $M$ to the stratum sum. The bounds permit at most
+$11M$ in total. A $5$-cycle of the ten core labels acts on the marked
+configurations. Its nonfixed orbits have size five. In a fixed configuration
+the five points are mutually incomparable and have identical relations to
+every point outside the cycle. Each of the three chosen ideals contains
+either all five points or none of them. Collapsing them to a single point
+gives exactly the corresponding configurations on six core points, with
+the same seven specified minima.
+This supplies the expected residue of the ten-point subtotal modulo five.
+A $7$-cycle gives its residue modulo seven from four-point cores in the same
+way. Both agree with the least representatives. The excess would thus be
+$KM$, with $0\le K\le11$ and $35\mid K$ because $\gcd(35,M)=1$.
+It follows that $K=0$. The verifier includes the bounds and the small-core
+enumerations for all six affected sizes.
+
+The four residues attached to a given core use the same underlying
+contribution. Consequently the modular checks protect against a corrupted
+residue, while a common error in the mathematical kernel calls for comparisons
+with a different way to count the objects.
+
+\subsection{Independent checks}\label{sec:validation}
+
+\paragraph{Direct enumeration.}
+Enumerating the labeled posets through six points and counting ordered
+triples of their ideals reproduces the marked-minimum formula at each size,
+including \eqref{eq:threecheck}. For the seventeen-point calculation we
+separately generated cores through eight points, enumerated the triples of core ideals in
+\eqref{eq:trace} and summed with exact integers. The marked, weight and
+diagonal subtotals all agree at these nine sizes. On complete smaller
+computations the production kernel recovers $P(10)$ through $P(14)$.
+At thirteen and fourteen points the one-point insertion of~\cite{Ayala19}
+and the marked-minimum computation produce the same cubic moments.
+For example, both give $G(11,3)=999{,}208{,}523{,}732{,}653{,}011{,}302$
+on the way to $P(14)$.
+
+\paragraph{The two largest core sizes.}
+At fourteen and fifteen points we checked selected cores by counting
+attachments and the memberships of the marked points in the three chosen
+ideals independently of the transforms. The cores
+include a chain, an antichain, a chain with an isolated point, a fork
+without any nontrivial symmetry and its dual. For an antichain core, the
+membership of a core point in each trace $I_i$ and in each attachment
+ideal $J_j$ can be recorded by zeros and ones. For a fixed matrix of
+omissions these choices are independent across the core points. Raising
+the number of admissible choices for one point to the power $m$ and
+summing over the matrices gives an independent count for the antichain.
+For example,
+\[
+ H_3(\text{fourteen-point antichain})
+     =23{,}148{,}661{,}127{,}446{,}397{,}892{,}840{,}667 .
+\]
+At fifteen points, all $307{,}200$ shard parent counts match the corresponding
+entries in the historical table. The fourth moment of the
+one-point insertions recorded in that table also gives an upper bound on the
+two-minimum contribution of \emph{each} fifteen-point shard. Its derivation
+and the comparisons are included with the data.
+
+\paragraph{Lower moments and labeling weights.}
+Summing the workers' second and third outputs gives $P(m)$ and $G(m,20-m)$
+for every $m=0,\ldots,15$. All agree with the published histogram totals.
+This tests two features used also by the marked calculation, the labeling
+weight and the number of ideals of each generated core. The same
+historical inputs in~\eqref{eq:reduction} reproduce $P(17),P(18),P(19)$,
+and the Stirling transform recovers the published $T(19)$.
+
+\paragraph{Predicted congruences.}
+Tuffal's signed-Stirling congruence~\cite[Corollary~4.15 and
+Tables~4--5]{Tuffal} predicts residues using only counts on fewer points. In
+particular, his prediction for the twenty-point count and his separate
+prediction for the new cubic moment are
+\begin{align}
+ P(20)&\equiv 613{,}844{,}017{,}419
+    \pmod{670{,}442{,}572{,}800},\label{eq:tuffal}\\
+ G(17,3)&\equiv 2{,}287{,}685{,}078
+    \pmod{8{,}821{,}612{,}800}.\label{eq:tuffalg}
+\end{align}
+The first modulus is $20!/10!$, and the second is $17!/8!$. Both
+observed remainders agree. Counting fixed posets for two disjoint $7$-cycles
+and four disjoint $5$-cycles gives two further tests,
+$P(20)\equiv3\pmod {49}$ and $P(20)\equiv219\pmod {625}$.
+The accompanying certificate evaluates the fixed counts. A residue for
+$G(17,3)$ modulo $M$ gives one for $P(20)$ modulo $1140M$ by
+\eqref{eq:affine}. Taking the intersection of this condition with
+\eqref{eq:tuffal} and the two prime-power tests gives
+\[
+ P(20)\equiv185{,}655{,}994{,}110{,}219
+     \pmod{351{,}982{,}350{,}720{,}000},
+\]
+as observed. These moduli share factors, so the combined modulus is their
+least common multiple.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:results} gives the two counts and the moment from which they
+were obtained. Table~\ref{tab:marked} records its sixteen marked subtotals.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value\\
+\midrule
+$G(17,3)$ & $18539029019606797121385291203257246065878$\\
+$P(20)$ & $2318349898859360533546006682188851320190219$\\
+$T(20)$ & $2444993644239788020763559347254270305422234$\\
+\bottomrule
+\end{tabular}
+\caption{The cubic moment of the ideal count on seventeen labeled points
+(\texttt{A397764}), the number of labeled posets on twenty points
+(\texttt{A001035}), and the number of labeled topologies on twenty points
+(\texttt{A000798}). Both twenty-point counts have $43$ decimal digits.}
+\label{tab:results}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Specified minima $r$ & Core size $m$ & $F_r(17)$\\
+\midrule
+$2$ & $15$ & $1203121913608448979774912960629696774935$ \\
+$3$ & $14$ & $268327839536950764246913778765900028733$ \\
+$4$ & $13$ & $54276377903814455661362695809049272295$ \\
+$5$ & $12$ & $9877541952753482035506985582845352957$ \\
+$6$ & $11$ & $1600312798806731847402191732137457335$ \\
+$7$ & $10$ & $227275011696883682147922779870681653$ \\
+$8$ & $9$ & $27607932135083989824246541079334295$ \\
+$9$ & $8$ & $2756160182908772696453803217070877$ \\
+$10$ & $7$ & $211833714098096605321993946706535$ \\
+$11$ & $6$ & $11265770127058639411756530280213$ \\
+$12$ & $5$ & $349881552566829905098264348135$ \\
+$13$ & $4$ & $5023793240278212166278133837$ \\
+$14$ & $3$ & $26329382369514590314870735$ \\
+$15$ & $2$ & $42436965177483407105773$ \\
+$16$ & $1$ & $19033249870583512705$ \\
+$17$ & $0$ & $2251799813685248$ \\
+\bottomrule
+\end{tabular}
+\caption{The marked cubic moments on seventeen labeled points. For a fixed
+set of $r$ points, the entry sums $d(P)^3$ over labeled posets $P$ in
+which all $r$ points are minimal. Its coefficient in~\eqref{eq:minima} is
+$(-1)^r(r-1)\binom{17}{r}$.}
+\label{tab:marked}
+\end{table}
+
+For example, the row $r=2$ counts the ways to choose a poset in which two
+\emph{particular} points are minimal and then choose an ordered triple of
+its ideals. Its coefficient $\binom{17}{2}=136$
+in~\eqref{eq:minima} enters only after all the fifteen-point shards have been
+added. At the other end $F_{17}(17)=2^{51}$, since the seventeen marked
+points must form an antichain. The contribution of posets with a unique
+minimum, obtained independently from the sixteen-point moments, is
+\[
+  17\sum_{j=0}^3\binom3jG(16,j)
+    =91{,}070{,}416{,}674{,}251{,}729{,}923{,}002{,}702{,}064{,}053{,}748{,}121.
+\]
+Adding the signed contributions from Table~\ref{tab:marked} to this integer
+gives $G(17,3)$.
+
+Equation~\eqref{eq:affine} gives $P(20)$ immediately from the first row of Table~\ref{tab:results}.
+In the Stirling transform for $T(20)$, the term with twenty blocks is
+$P(20)$, since $S(20,20)=1$. It counts the spaces in which every pair
+of distinct points is distinguished by an open set. Partitioning the labels
+into at most nineteen blocks adds precisely
+\[
+ \sum_{k=0}^{19}S(20,k)P(k)=\topoffset .
+\]
+These are the topologies in which at least two of the twenty points belong
+to exactly the same open sets, just as in the two-point example of the introduction.
+
+\section{Concluding remarks}
+
+The fourth moment on sixteen points from the nineteen-point computation
+supplied the penultimate term of the next diagonal. For twenty-one
+points, the historical histograms cover core sizes through fifteen. The
+three entries beyond them are $G(16,5)$, $G(17,4)$ and $G(18,3)$.
+The fourth moment on seventeen points requires the number of ordered
+quadruples of ideals of each extended poset. Even at the same core size, the matrix
+for three specified minima would then have twelve entries in place of nine.
+
+\section*{Data availability}
+The accompanying repository contains the source of the C++ kernels, the
+complete residue table \path{data/shards.csv.gz}, and the Python verifier
+\path{scripts/verify_residue_table.py}. The verifier reconstructs
+Table~\ref{tab:results} from the residue table. The script
+\path{scripts/audit_shard_crt.py} also supports reconstruction from a specified
+pair of primes. The program \path{src/worked_example.py} reproduces the
+example in~\eqref{eq:threecheck} separately. The histograms and sixteen-point moments
+used here come from the nineteen-point deposit
+\cite{data19}.
+
+% Items for author review before submission are the applicable funding and
+% competing-interest declarations and the permanent release URL or DOI.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{ErneStege}
+M.~Ern\'e and K.~Stege, \emph{Counting finite posets and topologies},
+Order \textbf{8} (1991), 247--265.
+\bibitem{HeitzigReinhold}
+J.~Heitzig and J.~Reinhold, \emph{The number of unlabeled orders on fourteen
+elements}, Order \textbf{17} (2000), 333--341.
+\bibitem{BrinkmannMcKay}
+G.~Brinkmann and B.~D.~McKay, \emph{Posets on up to 16 points}, Order
+\textbf{19} (2002), 147--179.
+\bibitem{Ayala19}
+R.~Ayala, \emph{The number of labeled partial orders and topologies on 19
+points}, 2026, \href{https://arxiv.org/abs/2606.31526}{arXiv:2606.31526}.
+\bibitem{data19}
+R.~Ayala, \emph{Posets and topologies on 19 points}, code and data, 2026,
+\url{https://github.com/Rafael-Ayala/posets-and-topologies-19}.
+\bibitem{Tuffal}
+G.~Tuffal, \emph{Congruences modulo $p^e$ des nombres $P(i,j,n)$ et
+$P'(i,j,n)$ et automorphismes des ordres sans jumeaux}, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.24496521}{doi:10.5281/zenodo.24496521}.
+\bibitem{BHKKNP}
+A.~Bj\"orklund, T.~Husfeldt, P.~Kaski, M.~Koivisto, J.~Nederlof and
+P.~Parviainen, \emph{Fast zeta transforms for lattices with few irreducibles},
+in Proc.\ 23rd Annual ACM--SIAM Symposium on Discrete Algorithms, 2012,
+1436--1444.
+\bibitem{McKay98}
+B.~D.~McKay, \emph{Isomorph-free exhaustive generation}, J.~Algorithms
+\textbf{26} (1998), 306--324.
+\bibitem{nauty}
+B.~D.~McKay and A.~Piperno, \emph{Practical graph isomorphism, II},
+J.~Symbolic Comput.\ \textbf{60} (2014), 94--112.
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org}, entries \texttt{A001035}, \texttt{A000798},
+\texttt{A000112} and \texttt{A397764}.
+\end{thebibliography}
+\endgroup
+\end{document}

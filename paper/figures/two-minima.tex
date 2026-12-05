@@ -1,0 +1,32 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  pt/.style={circle,fill=black,inner sep=1.7pt},
+  mn/.style={circle,draw=black,fill=orange!80,inner sep=2.2pt},
+  rel/.style={->,thick,shorten >=1pt,shorten <=1pt},
+  every label/.style={font=\scriptsize}, note/.style={font=\scriptsize},
+  value/.style={font=\small,blue!50!black}]
+  \foreach \x/\leftedge/\rightedge/\count/\up in
+      {0/0/0/8/{\varnothing},3.0/1/0/6/{\{x\}},6.0/0/1/6/{\{y\}},9.0/1/1/5/{\{x,y\}}} {
+    \begin{scope}[shift={(\x,0)}]
+      \node[pt,label=above:$c$] (c) at (0,1.17) {};
+      \node[mn,label=below:$x$] (x) at (-0.57,0) {};
+      \node[mn,label=below:$y$] (y) at (0.57,0) {};
+      \ifnum\leftedge=1 \draw[rel] (x)--(c); \fi
+      \ifnum\rightedge=1 \draw[rel] (y)--(c); \fi
+      \node[note] at (0,-0.76) {$D=\up$};
+      \node[value] at (0,-1.23) {$W=\count$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{All ways to attach two specified minimal points $x,y$ to the
+one-point core $Q=\{c\}$. The set $D$ records which of $x,y$ lie below $c$,
+and $W$ counts the ideals of the resulting poset. In the second poset the
+chain $\{x,c\}$ has three ideals. Adding the isolated point $y$ to any of
+these or leaving it out gives six ideals. In the last poset the four
+subsets of $\{x,y\}$ are ideals, and $\{x,y,c\}$ is its only ideal
+containing $c$. There are $W^3$ ordered triples of ideals for each poset,
+giving $H_2(Q)=8^3+6^3+6^3+5^3=1069$. The middle two posets differ
+in which labeled point lies below $c$.}
+\label{fig:two-minima}
+\end{figure}

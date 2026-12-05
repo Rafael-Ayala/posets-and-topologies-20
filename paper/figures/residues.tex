@@ -1,0 +1,35 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  bx/.style={draw=black!55,rounded corners=2pt,fill=blue!6,inner sep=4pt,
+             align=center,font=\small},
+  rs/.style={draw=black!55,rounded corners=1.5pt,fill=orange!10,inner sep=3.2pt,
+             align=center,font=\small,minimum width=2.44cm},
+  edge/.style={->,semithick,shorten >=1pt,shorten <=1pt},
+  thinwire/.style={semithick,gray!65}]
+  \node[bx] (input) at (0,0) {$8^3+6^3$\\$+6^3+5^3$};
+  \foreach \idx/\p/\q/\y in {1/47/35/1.23,2/53/9/0.41,3/59/7/-0.41,4/61/32/-1.23}{
+    \node[rs] (r\idx) at (3.50,\y) {$\q\bmod\p$};
+  }
+  \draw[thinwire] (input.east)--(1.70,0);
+  \draw[thinwire] (1.70,-1.23)--(1.70,1.23);
+  \foreach \idx/\y in {1/1.23,2/0.41,3/-0.41,4/-1.23}
+     \draw[edge] (1.70,\y)--(r\idx.west);
+  \node[bx] (pair1) at (8.60,0.82) {$35+47\cdot22=1069$};
+  \node[bx] (pair2) at (8.60,-0.82) {$7+59\cdot18=1069$};
+  \draw[thinwire] (r1.east)--(5.16,1.23)--(5.16,0.41)--(r2.east);
+  \draw[thinwire] (r3.east)--(5.16,-0.41)--(5.16,-1.23)--(r4.east);
+  \draw[edge] (5.16,0.82)--(pair1.west);
+  \draw[edge] (5.16,-0.82)--(pair2.west);
+\end{tikzpicture}
+\caption{Recovering the example from Figure~\ref{fig:two-minima} with
+four small primes. From the top two residues, the answer must be
+$35+47u$ and must leave remainder $9$ on division by $53$. The least
+nonnegative solution has $u=22$. The bottom pair gives the same answer
+using two different residues. Each of the four resulting posets has at most
+eight ideals, so the sum cannot exceed $4\cdot8^3=2048$. Both pair
+products, $47\cdot53=2491$ and $59\cdot61=3599$, exceed that bound.
+For the shard sums, the assembler uses three primes whose product exceeds
+the corresponding upper bound.}
+\label{fig:residues}
+\end{figure}

@@ -1,0 +1,48 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  src/.style={circle,draw=blue!65!black,fill=blue!19,minimum size=5.6pt,inner sep=0pt},
+  dst/.style={rectangle,draw=green!40!black,fill=green!22,minimum size=5.6pt,inner sep=0pt},
+  edge/.style={black!85,semithick},
+  hd/.style={font=\scriptsize\itshape}, lab/.style={font=\scriptsize}]
+  \node[hd] at (0,1.65) {(1) one omission pattern};
+  \node[font=\small] at (0,0.20) {$\begin{array}{c|ccc}
+    & J_1 & J_2 & J_3\\ \hline
+    I_1 & 1 & 0 & 0\\[-1pt]
+    I_2 & 1 & 1 & 0\\[-1pt]
+    I_3 & 0 & 0 & 1
+  \end{array}$};
+  \node[lab] at (0,-1.22) {$I_2\subseteq J_1\cap J_2$ in row $2$};
+  \foreach \delta/\extra in {4.1/0,8.05/1}{
+    \begin{scope}[shift={(\delta,0.16)}]
+      \node[src,label=left:{\scriptsize$X$}] (x) at (-1.05,0) {};
+      \node[dst] (v) at (-0.55,0.86) {};
+      \node[src] (u) at (0.55,0.86) {};
+      \node[dst,label=right:{\scriptsize$Y$}] (y) at (1.05,0) {};
+      \node[src] (w) at (0.55,-0.86) {};
+      \node[dst] (z) at (-0.55,-0.86) {};
+      \draw[edge] (x)--(v)--(u)--(y)--(w)--(z)--(x);
+      \ifnum\extra=1
+        \draw[orange!85!black,dashed,thick] (x)--(y);
+        \node[hd] at (0,1.49) {(3) domino};
+        \node[lab] at (0,-1.38) {two paths and $X\subseteq Y$};
+      \else
+        \node[hd] at (0,1.49) {(2) six-cycle};
+        \node[lab] at (0,-1.38) {two paths from $X$ to $Y$};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Three specified minimal points and three ideals of the extended
+poset. \textbf{(1)} Row $i$ carries the trace $I_i=E_i\cap Q$ of ideal
+$E_i$ on the core $Q$. Column $j$ carries the core ideal $J_j$ consisting
+of the points that are not above the $j$th marked point. A $1$ means that
+$E_i$ omits this point, so $I_i\subseteq J_j$. Each edge of the graph
+requires the ideal at its blue circle to be contained in the ideal at its
+green square. \textbf{(2)} The six-cycle splits into two three-edge paths.
+Fixing the ideals $X,Y$ at their common endpoints leaves independent choices
+in the two interiors. \textbf{(3)} The domino has the same two
+paths and one extra containment (dashed). These graphs account for six
+and eighteen of the $512$ labeled patterns, respectively.}
+\label{fig:rank-three}
+\end{figure}

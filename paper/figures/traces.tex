@@ -1,0 +1,35 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  pt/.style={circle,fill=black,inner sep=1.7pt},
+  mn/.style={circle,draw=black,fill=orange!80,inner sep=2.2pt},
+  rel/.style={->,thick,shorten >=1pt,shorten <=1pt},
+  free/.style={font=\small,blue!55!black}, forced/.style={font=\small,green!40!black},
+  every label/.style={font=\scriptsize}]
+  \node[font=\scriptsize\itshape] at (0,1.55) {extended poset};
+  \node[font=\scriptsize\itshape] at (4.0,1.55) {core traces of the three ideals};
+  \node[font=\scriptsize\itshape] at (8.25,1.55) {choices for $x$};
+  \foreach \x/\name in {2.2/{I_1=\varnothing},4.0/{I_2=\{c\}},5.8/{I_3=\{c\}}}
+    \node[font=\small] at (\x,1.08) {$\name$};
+  \node[mn,label=below:$x$] at (-0.37,0.25) {};
+  \node[pt,label=below:$c$] at (0.37,0.25) {};
+  \foreach \x in {2.2,4.0,5.8} \node[free] at (\x,0.19) {in or out};
+  \node[font=\small] at (8.25,0.19) {$2\cdot2\cdot2=8$};
+  \draw[gray!45] (-0.91,-0.37)--(9.24,-0.37);
+  \node[mn,label=left:$x$] (x) at (0,-1.31) {};
+  \node[pt,label=right:$c$] (c) at (0,-0.64) {};
+  \draw[rel] (x)--(c);
+  \node[free] at (2.2,-0.98) {in or out};
+  \foreach \x in {4.0,5.8} \node[forced] at (\x,-0.98) {in};
+  \node[font=\small] at (8.25,-0.98) {$2\cdot1\cdot1=2$};
+\end{tikzpicture}
+\caption{An ordered triple of ideals $(E_1,E_2,E_3)$ of the extended poset
+has traces $I_i=E_i\cap Q$ on the one-point core $Q=\{c\}$. Here $E_1$
+omits $c$, while $E_2$ and $E_3$ contain it. If $x$ is incomparable with
+$c$ (top row), each $E_i$ can include or omit $x$. If $x<c$ (bottom row),
+$E_2$ and $E_3$ must contain $x$. This gives $8+2=10$ choices for the
+attachment of $x$ and its membership in the three ideals. Each of the $r$
+specified minimal points has these ten choices independently, giving $10^r$
+for this triple of traces.}
+\label{fig:traces}
+\end{figure}
