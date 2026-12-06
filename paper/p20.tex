@@ -182,14 +182,12 @@ $68{,}275{,}077{,}901{,}156$ on fifteen points, a factor of about 66 fewer.
 We compute the missing seventeen-point moment by enumerating posets on at
 most fifteen points.
 
-Tuffal~\cite[Proposition~8.13 and Remark~8.14]{Tuffal} gave a reduction to
-blocks of at most fifteen points by distinguishing a point and partitioning the
-others according to their relation to it. Some terms of that reduction involve
-pairs of smaller posets. We use a different decomposition. A nonempty finite
-poset either has a least element, which lies below every other point, or has
-at least two minimal elements. In the second case, deleting specified minimal
-points leaves a \emph{single} smaller poset. We count all ways to reattach
-those points and choose three downward closed subsets of the resulting poset.
+If a seventeen-point poset has only one minimal element, that element lies
+below every other point. Deleting it reduces this part of the count to known
+sums on sixteen points. When there are several minimal elements, we delete
+a specified set of at least two of them. For each remaining poset we
+count the ways to reattach those points and choose three downward closed
+subsets of the resulting poset.
 Section~\ref{sec:method} derives that count, including a complete
 three-point example. Section~\ref{sec:computation} describes the sweep and
 the independent checks. The final values are collected in

@@ -125,6 +125,6 @@ The collector checks the SHA-256 of the uncompressed stream against the frozen r
 - M. Erné and K. Stege, *Counting finite posets and topologies*, Order **8** (1991), 247–265. [DOI](https://doi.org/10.1007/BF00383446)
 - G. Brinkmann and B. D. McKay, *Posets on up to 16 points*, Order **19** (2002), 147–179. [Paper](https://users.cecs.anu.edu.au/~bdm/papers/posets.pdf)
 - A. Björklund, T. Husfeldt, P. Kaski, M. Koivisto, J. Nederlof and P. Parviainen, *Fast Zeta Transforms for Lattices with Few Irreducibles*, SODA 2012, 1436–1444. [DOI](https://doi.org/10.1137/1.9781611973099.113)
-- G. Tuffal, *Congruences modulo pᵉ des nombres P(i,j,n) et P′(i,j,n) et automorphismes des ordres sans jumeaux*, Zenodo, 2026, [doi:10.5281/zenodo.24496521](https://doi.org/10.5281/zenodo.24496521). See Theorem 4.1 and Tables 4–5.
+- G. Tuffal, *Congruences modulo pᵉ des nombres P(i,j,n) et P′(i,j,n) et automorphismes des ordres sans jumeaux*, Zenodo, 2026, [doi:10.5281/zenodo.24496521](https://doi.org/10.5281/zenodo.24496521). See Corollary 4.15 and Tables 4–5 for the predicted residues.
 
 For the new values, cite Rafael Ayala’s accompanying 20-point manuscript and the OEIS entries for labeled posets and topologies. For the historical moment tables, cite the 19-point paper. [Source and data notices](LICENSE)
